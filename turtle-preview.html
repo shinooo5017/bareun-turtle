@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>거북이 성장 · 바른거북</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./style.css">
+  
+  <link rel="stylesheet" href="./typography.css">
+  <link rel="stylesheet" href="./pixel-ui.css">
+  <link rel="stylesheet" href="./preview.css">
+  <script type="module" src="./src/common.jsx"></script>
+  <script type="module" src="./src/preview.js"></script>
+</head>
+<body class="minimal-game turtle-first" data-page="turtle-preview">
+  <div id="header-root"></div>
+  <main class="preview-main">
+    <div class="preview-title"><h1>친밀도에 따라 달라지는 나의 거북이</h1><p>7단계를 눌러 표정과 바다의 변화를 만나보세요. 시작 친밀도는 50, 최대는 100이에요.</p></div>
+    <div class="tier-options" role="group" aria-label="친밀도 단계 선택">
+      <button data-score="20" aria-pressed="false">극대노<span>친밀도 0–29</span></button>
+      <button data-score="30" aria-pressed="false">화남<span>친밀도 30–39</span></button>
+      <button data-score="40" aria-pressed="false">서운함<span>친밀도 40–45</span></button>
+      <button data-score="50" aria-pressed="true">기본 친구<span>친밀도 46–59</span></button>
+      <button data-score="60" aria-pressed="false">다정한 친구<span>친밀도 60–79</span></button>
+      <button data-score="80" aria-pressed="false">아끼는 단짝<span>친밀도 80–99</span></button>
+      <button data-score="100" aria-pressed="false">평생 단짝<span>친밀도 100</span></button>
+    </div>
+    <section class="card preview-card">
+      <div id="turtle-scene" class="turtle-scene animation-ready sprite-art-ready" data-emotion="happy" data-affinity="50" data-weather="partlyCloudy">
+  <div class="pixel-habitat"><canvas class="habitat-weather" width="528" height="290" aria-hidden="true"></canvas>
+    <span class="weather-badge" aria-hidden="true">구름에 살짝 가린 햇살</span>
+    <canvas class="pixel-turtle" width="420" height="300" role="img" aria-label="기분 좋아요"></canvas>
+    <img class="pixel-fallback" src="./assets/turtle-story.gif" alt="움직이는 나의 거북이" hidden>
+  </div>
+  <div class="friendship-caption"><strong id="friendship-tier">함께하는 친구</strong><span id="friendship-next" hidden></span></div>
+</div>
+      <div class="preview-info"><div class="preview-score">미리보기 친밀도<strong id="preview-score">50</strong></div><h2 id="preview-heading">기분 좋아요</h2><p id="preview-description"></p>
+        <p class="preview-note-static">단계마다 배경 한 장만 표시해요. 극대노는 번개, 화남은 비바람, 서운함은 비 없는 흐린 하늘, 높은 친밀도는 구름 없는 햇살이에요.</p></div>
+    </section>
+    <section class="growth-rules" aria-labelledby="growth-rules-heading"><h2 id="growth-rules-heading">우리는 이렇게 친해져요</h2>
+      <div class="growth-rules-grid">
+        <article><strong>+1</strong><h3>경고 없이 10분 성공</h3><p>개인 기준 자세를 허용 범위 안에서 유지해요.</p></article>
+        <article><strong>+0</strong><h3>경고 후 다시 10분 성공</h3><p>경고 때마다 10분을 다시 시작해요. 교정 회차를 완료하면 다음 회차에 도전해요.</p></article>
+        <article><strong>−1</strong><h3>세 번째 경고로 3아웃</h3><p>30초 연속 기준 이탈마다 경고해요. 세 번째에는 친밀도가 1 내려가요.</p></article>
+      </div>
+      <p class="growth-footnote">미리보기는 실제 친밀도와 기록에 영향을 주지 않아요. 신체 인식 실패에는 경고나 감점이 없어요.</p>
+    </section>
+    <p class="preview-note-static">실제 관리 중에는 현재 자세 경고가 있으면 친밀도가 높아도 걱정하거나 화난 표정이 먼저 나타나요.</p>
+  </main>
+</body>
+</html>

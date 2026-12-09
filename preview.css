@@ -1,0 +1,32 @@
+.preview-main{max-width:1100px;margin:28px auto;padding:0 28px 32px}
+.preview-title h1{font-size:27px;margin:0 0 10px}
+.preview-title p{font-size:13px;color:var(--muted);margin:0 0 24px}
+.tier-options{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:22px 0}
+.tier-options button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 8px;color:#4a6544;font-size:12px;line-height:1.8}
+.tier-options button span{display:block;font-size:10px;color:#74826b}
+.tier-options button[aria-pressed=true]{background:#39764d;color:white;border-color:#39764d}
+.tier-options button[aria-pressed=true] span{color:#e6f2df}
+.preview-card{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.preview-card .turtle-scene{min-height:280px;overflow:visible}
+.preview-info h2{font-size:25px;margin:12px 0}
+.preview-info p{font-size:13px;line-height:1.9;color:#68775f}
+.preview-score{font-size:15px;color:#51734a}
+.preview-score strong{font-size:40px;margin-left:12px;color:#39764d}
+.preview-note-static{font-size:11px;color:#74836d;margin-top:16px}
+.preview-card .pixel-turtle{height:280px}
+.preview-card .pixel-habitat{min-height:280px}
+.growth-rules{margin-top:30px}
+.growth-rules>h2{font-size:21px;margin:0 0 18px}
+.growth-rules-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.growth-rules-grid article{padding:22px;border:2px solid #adbf96;background:#fffdf0;box-shadow:3px 3px 0 #dbe3c4}
+.growth-rules-grid strong{font:700 30px Consolas,monospace;color:#466b41}
+.growth-rules-grid h3{font-size:15px;margin:13px 0 10px}
+.growth-rules-grid p,.growth-footnote{font-size:12px;line-height:1.8;color:#68775f;margin:0}
+.growth-footnote{margin-top:18px}
+@media(max-width:760px){
+  .preview-main{padding:0 14px}.tier-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .preview-card{grid-template-columns:1fr;gap:8px}.preview-card .pixel-turtle{height:220px}
+  .preview-card .pixel-habitat{min-height:220px}.preview-card .turtle-scene{min-height:240px}
+  .preview-info h2{font-size:21px}.growth-rules-grid{grid-template-columns:1fr}
+  .growth-rules-grid article{padding:18px}.preview-title h1{font-size:24px}
+}

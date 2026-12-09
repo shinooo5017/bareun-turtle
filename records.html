@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나의 기록 · 바른거북</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./records.css">
+  <link rel="stylesheet" href="./typography.css">
+  <link rel="stylesheet" href="./pixel-ui.css">
+  
+  <script type="module" src="./src/common.jsx"></script>
+  <script type="module" src="./src/records.js"></script>
+</head>
+<body class="minimal-game records-page" data-page="records">
+  <div id="header-root"></div>
+  <main class="minimal-shell records-main">
+    <div class="records-intro"><div><p class="eyebrow">거북이와 쌓아가는 하루</p><h1>나의 기록</h1><p>달력에서 날짜를 누르면 그날의 기록을 볼 수 있어요.</p></div><div class="record-affinity">현재 친밀도 <strong id="record-affinity">50</strong></div></div>
+    <div class="demo-records-toolbar"><a class="secondary" href="./records.html?demo=1" id="demo-records-link">발표용 예시 보기</a>
+      <div id="demo-records-banner" class="demo-records-banner" hidden><div><strong>발표용 예시 데이터</strong><p>최근 30일을 가정한 가상 기록이에요. 실제 측정 결과가 아니며, 내 기록에는 저장되지 않아요.</p></div><a class="secondary" href="./records.html">실제 기록 보기</a></div>
+    </div>
+    <section class="record-section" aria-labelledby="calendar-heading">
+      <div class="record-heading"><div><h2 id="calendar-heading">달력으로 돌아보기</h2><p>날짜 속 거북이는 그날 마지막으로 기록한 친밀도의 표정이에요.</p></div></div>
+      <div class="calendar-layout">
+        <div class="card calendar-panel">
+          <div class="calendar-controls"><div><button id="prev-month" class="secondary" aria-label="이전 달">‹</button><strong id="month-title" aria-live="polite"></strong><button id="next-month" class="secondary" aria-label="다음 달">›</button></div><button id="go-today" class="secondary">오늘</button></div>
+          <p id="month-summary" class="help"></p>
+          <div class="weekdays" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div id="calendar-grid" class="calendar-grid" aria-label="월별 기록 날짜 선택"></div>
+        </div>
+        <aside class="card day-detail" aria-labelledby="selected-date">
+          <span class="eyebrow">선택한 날의 기록</span><h3 id="selected-date"></h3>
+          <div class="day-turtle-summary"><canvas id="day-turtle-face" width="160" height="160" role="img" aria-label="선택한 날의 거북이 표정" hidden></canvas><p id="day-turtle-mood"></p></div><p id="day-status"></p>
+          <dl><div><dt>측정 시간</dt><dd id="day-time">—</dd></div><div><dt>자세 흐트러짐 비율</dt><dd id="day-ratio">—</dd></div><div><dt>자세 경고</dt><dd id="day-alerts">—</dd></div><div><dt>기준 복귀</dt><dd id="day-recoveries">—</dd></div><div><dt>하루 측정 횟수</dt><dd id="day-sessions">—</dd></div><div><dt>거북이 목표 성공</dt><dd id="day-turtle-goals">—</dd></div><div><dt>친밀도 변화</dt><dd id="day-turtle-affinity">—</dd></div></dl>
+          <a href="./" class="secondary">홈으로 돌아가기 →</a>
+        </aside>
+      </div>
+    </section>
+    <p class="records-notice">한국 시간 기준 · 기록은 같은 주소와 브라우저에 저장돼요. 현재 친밀도는 누적값이며 날짜별 친밀도 변화는 선택한 날의 기록이에요.</p>
+  </main>
+</body>
+</html>

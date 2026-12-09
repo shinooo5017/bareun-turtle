@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>바른거북 · AI 자세 기반 습관 매니저</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./style.css">
+  
+  <link rel="stylesheet" href="./typography.css">
+  <link rel="stylesheet" href="./pixel-ui.css">
+  
+  <script type="module" src="./src/common.jsx"></script>
+  <script type="module" src="./src/home.js"></script>
+</head>
+<body class="minimal-game turtle-first" data-page="index">
+  <div id="header-root"></div>
+  <main class="minimal-shell"><div class="workspace care-workspace">
+    <div class="pet-overview" id="turtle-section">
+      <section class="card turtle-panel metrics-collapsed" aria-labelledby="turtle-heading">
+        <div class="card-top"><div><h2 id="turtle-heading">나의 거북이</h2></div><span id="turtle-emotion" class="pill">기분 좋아요</span></div>
+        <div class="turtle-focus">
+          <div id="turtle-scene" class="turtle-scene animation-ready sprite-art-ready" data-emotion="happy" data-affinity="50" data-weather="partlyCloudy">
+  <div class="pixel-habitat"><canvas class="habitat-weather" width="528" height="290" aria-hidden="true"></canvas>
+    <span class="weather-badge" aria-hidden="true">구름에 살짝 가린 햇살</span>
+    <canvas class="pixel-turtle" width="420" height="300" role="img" aria-label="기분 좋아요"></canvas>
+    <img class="pixel-fallback" src="./assets/turtle-story.gif" alt="움직이는 나의 거북이" hidden>
+  </div>
+  <div class="friendship-caption"><strong id="friendship-tier">함께하는 친구</strong><span id="friendship-next">다음 단계까지 친밀도 <b>10</b></span></div>
+</div>
+          <p id="pet-hint" class="pet-hint">편안한 기준 자세를 유지하며 함께 시간을 보내요.</p>
+          <button id="show-metrics" type="button" class="secondary metrics-toggle" aria-controls="live-metrics" aria-expanded="false">실시간 자세 수치 보기 <svg class="pixel-arrow" width="14" height="8" viewBox="0 0 7 4" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0Z" fill="currentColor"/></svg></button>
+          <section id="live-metrics" class="live-metrics" aria-labelledby="metrics-heading" hidden>
+            <div class="metrics-heading"><h3 id="metrics-heading">실시간 자세 수치</h3><span id="metric-state">카메라 연결 전</span></div>
+            <div class="metrics-grid">
+              <div id="head-metric" class="metric"><span>머리 앞뒤 변화</span><strong id="head-value">—</strong><small>허용 ±15% · 상체 길이 대비</small></div>
+              <div id="torso-metric" class="metric"><span>몸통 기울기 변화</span><strong id="torso-value">—</strong><small>허용 ±15° · 기준 대비</small></div>
+              <div class="metric"><span>인식 신뢰도</span><strong id="confidence-value">—</strong><small>귀·어깨·골반 중 최솟값</small></div>
+            </div>
+            <div class="metrics-footer"><button id="minimize-metrics" class="metrics-minimize" aria-controls="live-metrics" aria-label="실시간 자세 수치 최소화">최소화 <svg class="pixel-arrow" width="14" height="8" viewBox="0 0 7 4" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0Z" fill="currentColor"/></svg></button></div>
+          </section>
+        </div>
+        <div class="turtle-summary">
+          <div class="affinity-row"><div><span>친밀도</span><strong id="affinity-value">50</strong><small>시작 50 · 최대 100</small></div><span class="affinity-heart" aria-hidden="true">♡</span></div>
+          <div class="goal-clock"><span id="goal-label">개인 기준 등록 후 시작</span><strong id="goal-time" role="timer">10:00</strong><progress id="goal-progress" max="600" value="0" aria-label="10분 자세 유지 진행률"></progress><small>경고 없이 10분 유지하면 친밀도 +1</small></div>
+          <div class="warning-row"><span>이번 경고</span><div class="warning-dots" aria-hidden="true"><i class="warning-dot"></i><i class="warning-dot"></i><i class="warning-dot"></i></div><strong id="warning-count">0 / 3</strong></div>
+          <p id="game-feedback" class="game-feedback" role="status">경고를 받은 회차는 교정해도 +0. 경고 없는 10분 회차는 +1이에요.</p>
+          <section class="desktop-alert-settings" aria-labelledby="desktop-alert-heading">
+            <h3 id="desktop-alert-heading">작업 중에도 거북이 알림</h3>
+            <div class="desktop-alert-actions"><button id="desktop-toggle" type="button" aria-pressed="false" class="pixel-sound-toggle">
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1h2v2h2v2h1v5h1v2h1v1H2v-1h1v-2h1V5h1V3h2Z" fill="currentColor"/></svg>
+  <span>데스크톱 알림</span><strong class="sound-off">꺼짐</strong><strong class="sound-on">켜짐</strong>
+</button><label class="pixel-sound-toggle">
+  <input id="sound" type="checkbox" aria-label="알림 소리"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 5h3V3h2V1h2v14H6v-2H4v-2H1Zm9-1h2v2h-2Zm2 2h2v4h-2Zm-2 4h2v2h-2Z" fill="currentColor"/></svg>
+  <span>알림 소리</span><strong class="sound-off">꺼짐</strong><strong class="sound-on">켜짐</strong>
+</label></div>
+            <p id="desktop-alert-status" role="status">알림을 켜고 브라우저의 허용 버튼을 눌러주세요.</p>
+            <small>신체가 10초 연속 보이지 않으면 한 번 알려드려요. 인식 중단에는 경고·감점이 없어요.</small>
+            <p id="background-state" role="status">카메라 연결 후 측정 가능</p>
+            <small>카메라 연결과 기준 등록 후 탭을 열어두세요. PC 절전·브라우저 탭 중단 시에는 측정도 멈춰요.</small>
+          </section>
+          <p id="turtle-storage" class="help storage-feedback" role="status" hidden>이 브라우저에 기록을 저장할 수 없어요.</p>
+          <button id="pause" class="secondary full" disabled>일시정지</button>
+        </div>
+      </section>
+      <a class="camera-scroll-link" href="#camera-section">아래로 내려 카메라 설정하기 <span aria-hidden="true">↓</span></a>
+    </div>
+    <div id="camera-section" class="camera-settings-section">
+      <section id="side-view" class="viewer card" aria-label="카메라와 자세 관리">
+        <div class="card-top"><h2>카메라 설정</h2><span id="camera-status" class="pill">카메라 꺼짐</span></div>
+        <div class="stage care-stage"><video id="video" autoplay muted playsinline></video><canvas id="overlay" aria-hidden="true"></canvas>
+          <div id="placeholder" class="placeholder"><h3>카메라 한 대를 비스듬히 놓아주세요</h3><p>모니터는 편안하게 정면을 바라봐요.<br>카메라에는 귀·어깨·엉덩이까지 보이게 해주세요.</p></div>
+          <div id="live-tag" class="live-tag" hidden><span class="dot"></span> LIVE · ON DEVICE</div>
+        </div>
+        <div class="camera-controls"><label>사용할 카메라<select id="camera"><option value="">기본 카메라</option></select></label><label class="pixel-sound-toggle mirror-toggle">
+  <input id="mirror" type="checkbox" aria-label="화면 좌우반전"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h2v10H4Zm-2 2h2v6H2Zm-2 2h2v2H0Zm7-6h2v3H7Zm0 5h2v4H7Zm0 6h2v3H7ZM10 3h2v10h-2Zm2 2h2v6h-2Zm2 2h2v2h-2Z" fill="currentColor"/></svg>
+  <span>화면 좌우반전</span><strong class="sound-off">꺼짐</strong><strong class="sound-on">켜짐</strong>
+</label></div>
+        <div class="actions"><button id="connect" class="primary">카메라 연결하기 ↗</button><button id="stop" class="secondary" disabled>연결 종료</button><button id="refresh-cameras" class="secondary" aria-label="카메라 목록 새로고침">↻</button></div>
+        <div class="camera-calibration">
+          <button id="calibrate" class="primary full" disabled>개인 기준 등록 · 5초</button>
+          <button id="cancel-calibration" class="secondary full" hidden>기준 등록 취소</button>
+          <progress id="progress" max="5" value="0" aria-label="개인 기준 등록 진행률"></progress>
+          <p id="calibration-help" class="help">편안하게 앉은 자세를 등록해요. 카메라를 옮기면 다시 등록해주세요.</p>
+        </div>
+        <div id="status-box" class="status-box" role="status"><span class="status-icon" aria-hidden="true">i</span><div><span id="status-label" class="status-label">안내</span><strong id="status-title">카메라 연결부터 시작해요</strong><p id="status-detail">영상은 앱 서버에 업로드하거나 저장하지 않아요.</p></div></div>
+        <button id="open-setup" class="secondary full" disabled hidden>체크리스트 다시 열기</button>
+      </section>
+    </div>
+  </div></main>
+  <dialog id="setup-dialog" class="setup-dialog" aria-labelledby="setup-dialog-title">
+    <div class="dialog-heading"><h2 id="setup-dialog-title">나에게 맞는 기준 확인</h2><button id="close-setup" class="dialog-close" aria-label="체크리스트 닫기">×</button></div>
+    <p class="dialog-description">등록한 자세가 편안한지 확인한 뒤 시작해주세요.</p>
+    <div class="dialog-checks">
+      <label class="check"><input class="setup-check" type="checkbox"><span>발과 허리가 편안하게 지지돼요.</span></label>
+      <label class="check"><input class="setup-check" type="checkbox"><span>화면과 키보드가 편안한 위치에 있어요.</span></label>
+      <label class="check"><input class="setup-check" type="checkbox"><span>어깨나 턱에 억지로 힘을 주지 않아요.</span></label>
+      <label class="check"><input class="setup-check" type="checkbox"><span>지금 자세에 통증이 없고 카메라 위치를 고정했어요.</span></label>
+    </div>
+    <button id="final-register" class="primary full" disabled>바른거북 매니저와 함께 관리 시작~!</button>
+    <button id="recalibrate-setup" class="secondary full">기준 다시 등록하기</button>
+  </dialog>
+</body>
+</html>

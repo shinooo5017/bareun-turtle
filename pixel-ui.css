@@ -1,0 +1,178 @@
+/* UI chrome only. Character, background artwork and their rendering are unchanged. */
+.minimal-game{
+ --pixel-ink:#35533b;--pixel-shadow:#d0d9b6;--pixel-paper:#fffdf0;
+ --accent:#477348;--accent-dark:#2f5436;--accent-soft:#e6edcf;
+ background-color:#edf0dc;
+ background-image:linear-gradient(#4d714808 1px,transparent 1px),linear-gradient(90deg,#4d714808 1px,transparent 1px);
+ background-size:24px 24px;
+}
+.minimal-game .app-header{border-bottom:3px solid #b3c39c}
+.minimal-game .app-header .primary-nav{gap:14px}
+.minimal-game .app-header .primary-nav a{padding:7px 16px;border:2px solid transparent;line-height:1.5}
+.minimal-game .app-header .primary-nav a.active{
+ background:#426947;color:#fffef0;border-color:#2d4932;
+ box-shadow:3px 3px 0 #bac9a5;
+}
+.minimal-game .app-header .primary-nav a[aria-current=page]{box-shadow:3px 3px 0 #bac9a5}
+.minimal-game .app-header .primary-nav a:not(.active):hover{border-color:#afbf95;background:#e4ebcf}
+.minimal-game .card{
+ border:2px solid var(--pixel-ink);border-radius:0;background:var(--pixel-paper);
+ box-shadow:4px 4px 0 var(--pixel-shadow),inset 0 0 0 4px #f5f3dd;
+}
+.minimal-game .turtle-panel{background:var(--pixel-paper)}
+.minimal-game .card-top h2,.minimal-game .record-heading h2,.preview-title h1{letter-spacing:-.015em}
+.minimal-game .card-top h2:before{
+ content:'';display:inline-block;vertical-align:middle;width:8px;height:8px;
+ background:#648754;box-shadow:4px -4px 0 #d4dfad;margin:0 13px 3px 0;
+}
+.minimal-game .pill{
+ border:2px solid #b3c49a;border-radius:0;background:#eaf0d8;color:#3e5f40;
+ padding:4px 9px;box-shadow:2px 2px 0 #e0e7c9;
+}
+.minimal-game .primary,.minimal-game .secondary,.minimal-game .metrics-toggle,
+.minimal-game .metrics-minimize,.minimal-game .tier-options button,
+.minimal-game .dialog-close{
+ border:2px solid #456047;border-radius:0;
+ box-shadow:3px 3px 0 #b7c59c,inset 0 2px 0 #ffffff72;
+ background:#eef0d9;color:#354f37;font-weight:650;
+ transition:background-color .12s,transform .08s,box-shadow .08s;
+}
+.minimal-game .primary{background:#4b774b;border-color:#304d33;color:#fffef0;box-shadow:3px 3px 0 #bcc99d,inset 0 2px 0 #78986a}
+.minimal-game button:not(:disabled):hover{filter:none;background-color:#e1e9c7}
+.minimal-game .primary:not(:disabled):hover{background:#3e663f}
+.minimal-game button:not(:disabled):active{transform:translate(2px,2px);box-shadow:1px 1px 0 #b7c59c}
+.minimal-game button:disabled{background:#e5e8d7!important;color:#7c8974!important;border:2px solid #c1cbb1!important;border-radius:0;box-shadow:2px 2px 0 #d3dbc2,inset 0 2px 0 #f1f2e7}
+.minimal-game button:focus-visible,.minimal-game a:focus-visible,.minimal-game select:focus-visible,.minimal-game input:focus-visible{outline:3px dashed #739151;outline-offset:5px}
+.minimal-game .goal-clock{
+ border:2px solid #a3b68a;border-radius:0;background:#eef2dc;
+ box-shadow:inset 0 0 0 3px #fafbe9,3px 3px 0 #e3e8cd;
+}
+.minimal-game .goal-clock>strong,.minimal-game .affinity-row strong,
+.minimal-game .preview-score strong,.minimal-game .record-affinity strong,
+.minimal-game .metric>strong{
+ font-family:'Consolas','SFMono-Regular',ui-monospace,monospace;
+ font-weight:700;letter-spacing:-.055em;color:#35593d;
+}
+.minimal-game .goal-clock>strong{font-size:46px;letter-spacing:-.035em;text-shadow:2px 2px 0 #d6e0b7}
+.minimal-game .affinity-row strong{font-size:52px;text-shadow:2px 2px 0 #e0e6c9}
+.minimal-game .affinity-heart{
+ font-size:0;width:26px;height:24px;background:#c97c68;
+ clip-path:polygon(0 16%,16% 16%,16% 0,40% 0,40% 16%,60% 16%,60% 0,84% 0,84% 16%,100% 16%,100% 55%,84% 55%,84% 72%,66% 72%,66% 88%,50% 100%,34% 88%,34% 72%,16% 72%,16% 55%,0 55%);
+}
+.minimal-game progress{border:1px solid #a3b48b;border-radius:0;background:#dfe7ca;height:8px}
+.minimal-game progress::-webkit-progress-bar{background:#dfe7ca;border-radius:0}
+.minimal-game progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,#5d824c 0 10px,#8da66e 10px 12px);border-radius:0}
+.minimal-game progress::-moz-progress-bar{background:#5d824c;border-radius:0}
+.minimal-game .warning-dot{border-radius:0;border:1px solid #bbc8a1;background:#dfe6ce;width:11px;height:11px;box-shadow:1px 1px 0 #fdfde9}
+.minimal-game .warning-dot.on{border-color:#b87945;background:#d9a266}
+.minimal-game .game-feedback{border:2px solid #c6d1ad;border-radius:0;background:#edf1db;box-shadow:inset 3px 0 0 #d0ddab}
+.minimal-game .live-metrics{border:2px solid #aaba94;border-radius:0;background:#f2f4e3;box-shadow:3px 3px 0 #e0e6c9}
+.minimal-game .metrics-heading{border-bottom:2px dashed #d4ddbf;padding-bottom:10px}
+.minimal-game .metrics-footer{border-top:2px dashed #d4ddbf}
+.minimal-game .metric{border-left-color:#cfdbb9}
+.minimal-game .camera-scroll-link{border-radius:0;border:2px solid transparent;color:#49613f}
+.minimal-game .camera-scroll-link:hover{border-color:#b2c295;background:#e4eacf}
+.minimal-game select,.minimal-game input[type=number]{border:2px solid #9dae88;border-radius:0;background:#fffef3;box-shadow:inset 2px 2px 0 #e6ead8}
+.minimal-game input[type=checkbox]{border-radius:0;accent-color:#547c47}
+.minimal-game .status-box{border:2px solid #b1c59c;border-radius:0;box-shadow:inset 3px 0 0 #a6bf8a}
+.minimal-game .status-box.warning{border-color:#cda36b;box-shadow:inset 3px 0 0 #d9b17a}
+.minimal-game .status-box.error{border-color:#cb9183;box-shadow:inset 3px 0 0 #cb9183}
+.minimal-game .status-icon{border-radius:0;font-family:ui-monospace,monospace;border-width:2px}
+.minimal-game .live-tag{border:1px solid #aebd9e;border-radius:0;backdrop-filter:none}
+.minimal-game .stage,.minimal-game .pixel-habitat{border-radius:0;outline:2px solid #718969;outline-offset:-2px}
+.minimal-game .weather-badge{border-radius:0;border:1px solid #c7dcb4;backdrop-filter:none;box-shadow:2px 2px 0 #203f3650}
+.minimal-game .setup-dialog{border:3px solid #436047;border-radius:0;background:#fffdf0;box-shadow:7px 7px 0 #243e3966}
+.minimal-game .setup-dialog::backdrop{background:#203d3366;backdrop-filter:none}
+.minimal-game .dialog-checks .check{border:2px solid #d3ddbc;border-radius:0;background:#f0f3df}
+.minimal-game .dialog-checks .check:has(input:checked){background:#dfeaca;border-color:#95af79}
+.minimal-game .storage-warning,.minimal-game .history-error{border:2px solid #c88a7e;border-radius:0}
+.records-page .calendar-panel,.records-page .day-detail{background:#fffdf0}
+.records-page .calendar-controls{border-bottom:2px solid #d3dcba;padding-bottom:14px}
+.records-page .calendar-day{border-radius:0;border:2px solid transparent}
+.records-page .calendar-day.has-record{background:#e8efcf;border-color:#c7d6a9}
+.records-page .calendar-day.selected{border:2px solid #4c7044;background:#dbe7bd;box-shadow:2px 2px 0 #bacb9d}
+.records-page .calendar-day:hover{background:#ecf1db}
+.records-page .day-detail dl>div{border-bottom:1px dashed #c9d5b4}
+.minimal-game .tier-options button{background:#f6f5e4}
+.minimal-game .tier-options button[aria-pressed=true]{background:#4b7349;border-color:#304b33;color:#fffef0;box-shadow:3px 3px 0 #afc18b,inset 0 2px 0 #789767}
+.minimal-game .preview-card{background:#fffdf0}
+@media(max-width:760px){
+ .minimal-game .app-header .primary-nav{gap:7px}
+ .minimal-game .app-header .primary-nav a{padding:6px 10px}
+ .minimal-game .card{box-shadow:3px 3px 0 var(--pixel-shadow),inset 0 0 0 3px #f5f3dd}
+ .minimal-game .goal-clock>strong{font-size:39px}.minimal-game .affinity-row strong{font-size:44px}
+ .minimal-game .card-top h2:before{margin-right:10px;width:6px;height:6px}
+}
+@media(prefers-reduced-motion:reduce){.minimal-game button{transition:none}}
+
+.desktop-alert-settings{border-top:2px dashed #c9d5b4;margin-top:16px;padding-top:16px}.desktop-alert-settings h3{font-size:14px;margin:0 0 10px;color:#35593d}.desktop-alert-actions{display:flex;flex-wrap:wrap;gap:8px}.minimal-game .desktop-alert-actions button{padding:8px 10px;font-size:12px;min-height:34px}.desktop-alert-settings p{font-size:12px;line-height:1.6;margin:10px 0 7px;color:#4c6746}.desktop-alert-settings small{display:block;font-size:11px;line-height:1.7;color:#75836c}
+
+@media(max-width:760px){.minimal-game .app-header{flex-wrap:wrap;gap:14px}.minimal-game .app-header .primary-nav{flex-wrap:wrap;gap:6px}.minimal-game .app-header .primary-nav a{white-space:nowrap;padding:6px 9px}}
+
+/* Product identity at the far right; existing team identity stays at the left. */
+.minimal-game .app-header{gap:28px}
+.minimal-game .app-header .product-brand{margin-left:auto;display:inline-flex;align-items:center;gap:9px;flex-shrink:0;text-decoration:none;color:#284b37;padding:2px 0;line-height:1}
+.product-brand img{display:block;width:52px;height:44px;object-fit:contain}
+.product-wordmark{display:flex;flex-direction:column;gap:7px}
+.product-wordmark strong{font-size:23px;font-weight:820;letter-spacing:-.065em;line-height:1.1;white-space:nowrap;color:#284b37}
+.product-wordmark small{font-family:Arial,sans-serif;font-size:8px;font-weight:700;letter-spacing:.17em;color:#70865b;line-height:1;white-space:nowrap}
+.minimal-game .app-header .primary-nav{gap:7px}
+.minimal-game .app-header .primary-nav a{padding:7px 12px;white-space:nowrap}
+@media(min-width:761px) and (max-width:1050px){.minimal-game .app-header{gap:16px}.minimal-game .app-header .brand-logo{width:150px}.minimal-game .app-header .primary-nav{gap:3px;font-size:14px}.minimal-game .app-header .primary-nav a{padding:7px 8px}.product-brand img{width:42px;height:38px}.product-wordmark strong{font-size:20px}}
+@media(max-width:760px){.minimal-game .app-header{gap:14px 12px;flex-wrap:wrap}.minimal-game .app-header .brand{order:0}.minimal-game .app-header .product-brand{order:1;margin-left:auto;gap:6px}.minimal-game .app-header .primary-nav{order:2;flex:0 0 100%;width:100%;margin:0;justify-content:space-between;gap:2px;flex-wrap:nowrap}.minimal-game .app-header .primary-nav a{padding:7px 8px;font-size:12px}.product-brand img{width:43px;height:37px}.product-wordmark strong{font-size:20px}.product-wordmark small{font-size:6px}.product-wordmark{gap:5px}}
+
+/* Shell-only pixel identity; the wordmark is the only text using this font. */
+@font-face{font-family:'GalmuriLogo';src:url('/assets/fonts/Galmuri11-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+.minimal-game .app-header .product-brand{gap:12px}
+.product-brand img{width:36px;height:38px;image-rendering:pixelated;object-fit:contain}
+.product-wordmark{display:block}
+.product-wordmark strong{font-family:'GalmuriLogo',monospace;font-size:22px;font-weight:700;letter-spacing:1px;line-height:1.4;color:#284b37;-webkit-font-smoothing:none;font-synthesis:none}
+@media(min-width:761px) and (max-width:1050px){.product-brand img{width:36px;height:38px}.product-wordmark strong{font-size:22px}}
+@media(max-width:760px){.minimal-game .app-header .product-brand{gap:8px}.product-brand img{width:30px;height:32px}.product-wordmark strong{font-size:22px;letter-spacing:0}}
+
+/* Broader domed shell with a light rim; taller pixel wordmark. */
+.product-brand img{width:55px;height:45px}
+.product-wordmark strong{display:block;font-size:33px;letter-spacing:0;line-height:1.35;transform:scaleY(1.15);transform-origin:center}
+@media(min-width:761px) and (max-width:1050px){.product-brand img{width:44px;height:36px}.product-wordmark strong{font-size:27px}}
+@media(max-width:760px){.product-brand img{width:33px;height:27px}.product-wordmark strong{font-size:22px;transform:scaleY(1.25)}.minimal-game .app-header .product-brand{gap:8px;min-height:40px}}
+
+/* Native checkbox behavior in a keyboard-accessible pixel toggle. */
+.desktop-alert-actions .pixel-sound-toggle{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;margin:0;padding:8px 10px;border:2px solid #718b5b;background:#f6f5e4;color:#526847;box-shadow:3px 3px 0 #c4d0a9;cursor:pointer;font-family:'GalmuriLogo',monospace;font-size:11px;line-height:1.5;user-select:none}
+.pixel-sound-toggle input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.pixel-sound-toggle span,.pixel-sound-toggle strong{font-family:'GalmuriLogo',monospace;font-size:11px;font-weight:700;letter-spacing:0;white-space:nowrap}
+.pixel-sound-toggle strong{padding-left:7px;border-left:1px solid #afbf95}
+.pixel-sound-toggle .sound-on{display:none}.pixel-sound-toggle .sound-wave{opacity:.25}
+.pixel-sound-toggle:has(input:checked){background:#426947;color:#fffef0;border-color:#2d4932;box-shadow:3px 3px 0 #a8bd8a}
+.pixel-sound-toggle:has(input:checked) .sound-on{display:inline}.pixel-sound-toggle:has(input:checked) .sound-off{display:none}.pixel-sound-toggle:has(input:checked) .sound-wave{opacity:1}
+.pixel-sound-toggle:focus-within{outline:3px dashed #739151;outline-offset:5px}.pixel-sound-toggle:hover{filter:brightness(.96)}.pixel-sound-toggle:active{box-shadow:1px 1px 0 #a8bd8a;transform:translate(2px,2px)}
+
+/* The header menu and everything below it use the same pixel font as the sound toggle. */
+.minimal-game .primary-nav a,.minimal-game main,.minimal-game main *,.minimal-game dialog,.minimal-game dialog *{font-family:'GalmuriLogo',monospace!important;letter-spacing:0!important;-webkit-font-smoothing:none;font-synthesis:none}
+
+/* Desktop alerts share the sound toggle's pixel style; aria-pressed carries the on/off state. */
+.minimal-game .desktop-alert-actions button.pixel-sound-toggle{min-height:36px;padding:8px 10px;font-size:11px}
+.pixel-sound-toggle[aria-pressed=true]{background:#426947;color:#fffef0;border-color:#2d4932;box-shadow:3px 3px 0 #a8bd8a}
+.minimal-game .desktop-alert-actions .pixel-sound-toggle[aria-pressed=true]:not(:disabled):hover{background:#426947;filter:brightness(.96)}
+.pixel-sound-toggle[aria-pressed=true] .sound-on{display:inline}.pixel-sound-toggle[aria-pressed=true] .sound-off{display:none}
+
+/* Pixel chevrons on the metrics toggle; down nudges on hover to invite a click. */
+.pixel-arrow{display:inline-block;flex-shrink:0;image-rendering:pixelated;transition:transform .12s steps(2)}
+.minimal-game .turtle-panel .metrics-toggle{gap:12px}
+.minimal-game .metrics-toggle .pixel-arrow{box-sizing:content-box;padding:6px 5px;background:#426947;color:#fffef0;box-shadow:2px 2px 0 #b7c59c}
+.minimal-game .metrics-minimize .pixel-arrow{color:#2f5436}
+.minimal-game .metrics-toggle:not(:disabled):hover .pixel-arrow{transform:translateY(2px)}
+@media(prefers-reduced-motion:reduce){.pixel-arrow{transition:none}}
+
+/* Next-tier progress as a warm pixel badge so the remaining points stand out. */
+.turtle-first .friendship-caption #friendship-next{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:2px solid #c99a4b;background:#fff1c7;color:#7a4c17;box-shadow:2px 2px 0 #e6cf98;font-size:12px;line-height:1.5}
+.turtle-first .friendship-caption #friendship-next b{font-size:16px;line-height:1;color:#b8541f;text-shadow:1px 1px 0 #f3d79a}
+@media(max-width:760px){.turtle-first .friendship-caption #friendship-next{font-size:11px}.turtle-first .friendship-caption #friendship-next b{font-size:14px}}
+
+/* Camera mirror toggle reuses the sound toggle's pixel look; only the preview flips. */
+.minimal-game .camera-controls .pixel-sound-toggle{position:relative;display:inline-flex;align-items:center;gap:7px;min-height:36px;margin:12px 0 0;padding:8px 10px;border:2px solid #718b5b;background:#f6f5e4;color:#526847;box-shadow:3px 3px 0 #c4d0a9;cursor:pointer;font-size:11px;line-height:1.5;user-select:none}
+.minimal-game .camera-controls .pixel-sound-toggle:has(input:checked){background:#426947;color:#fffef0;border-color:#2d4932;box-shadow:3px 3px 0 #a8bd8a}
+.is-mirrored .stage video,.is-mirrored .stage canvas{transform:scaleX(-1)}
+
+/* Fit the default reward rule on one line by scaling with the column; very narrow screens wrap evenly instead. */
+.turtle-first .turtle-summary{container-type:inline-size}
+.minimal-game.turtle-first .game-feedback{font-size:clamp(11px,calc((100cqi - 34px) / 32),14px);text-wrap:balance}
